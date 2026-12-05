@@ -1,0 +1,44 @@
+name: Click task validation
+on:
+  workflow_dispatch:
+  push:
+    paths: ['*.py','Dockerfile','.github/workflows/validate.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the clean Click checkout
+        run: docker build -t fb-click - < Dockerfile
+      - name: Generate tasks twice and compare every byte
+        run: |
+          mkdir -p run
+          for out in generated repeated; do
+            docker run --rm --network none -v "$PWD:/factory:ro" -v "$PWD/run:/out" fb-click python /factory/factory.py --repo /app --output /out/$out --logs /out/evidence/generation
+          done
+          diff -ru run/generated run/repeated
+          if [ -d tasks ]; then diff -ru tasks run/generated; fi
+          sudo chown -R "$(id -u):$(id -g)" run
+          echo 'Two independent generations matched byte for byte.' | tee run/evidence/replay.txt
+      - name: Install Harbor
+        run: |
+          pip install -q uv
+          uv pip install --system -q harbor==0.25.0
+          harbor --version
+      - name: Evaluate untouched and reference implementations
+        run: python matrix.py run/generated run/evidence run/jobs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark
+          path: |
+            run/generated
+            run/evidence
