@@ -1,0 +1,14 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -794,3 +794,11 @@
+                     shutil.rmtree(dt)
+                 except OSError:
+                     pass
++
++    def invoke_checked(self, cli, *args, expected_exit_code=0, contains=None, **kwargs):
++        result = self.invoke(cli, *args, **kwargs)
++        if result.exit_code != expected_exit_code:
++            raise AssertionError(f'Expected exit code {expected_exit_code}, got {result.exit_code}: {result.output}')
++        if contains is not None and contains not in result.output:
++            raise AssertionError(f'Missing {contains} in {result.output}')
++        return result

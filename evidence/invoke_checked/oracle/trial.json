@@ -1,0 +1,13 @@
+{
+  "id": "cd2ded69-ffec-4e58-af35-10d7ae1e7530",
+  "task_name": "invoke_checked",
+  "task_checksum": "fe27eacbf8cbee4c2d4bf5aa1effe6e88ac9750e986352a04d14d833ff2c73bf",
+  "started_at": "2026-12-05T07:50:06.379456Z",
+  "finished_at": "2026-12-05T07:50:27.732818Z",
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "exception_info": null
+}

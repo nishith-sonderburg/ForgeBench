@@ -1,0 +1,13 @@
+{
+  "id": "93938c68-fefa-4bfb-bb1b-a482beb669a4",
+  "task_name": "write_bullets",
+  "task_checksum": "b356506a7d5dc863db5ec4a1b1057798e6272912bbe03a48b2504b848045f4d0",
+  "started_at": "2026-12-05T07:50:57.671135Z",
+  "finished_at": "2026-12-05T07:51:19.174269Z",
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "exception_info": null
+}

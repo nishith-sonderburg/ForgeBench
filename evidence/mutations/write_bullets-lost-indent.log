@@ -1,0 +1,10 @@
+.F..........                                                             [100%]
+=================================== FAILURES ===================================
+__________________________________ test_wrap ___________________________________
+/out/generated/write_bullets/tests/test_feature.py:15: in test_wrap
+    assert all(line.startswith("    ") for line in lines[1:])
+E   assert False
+E    +  where False = all(<generator object test_wrap.<locals>.<genexpr> at 0x719521ebfac0>)
+=========================== short test summary info ============================
+FAILED ../../../out/generated/write_bullets/tests/test_feature.py::test_wrap
+1 failed, 11 passed in 0.06s

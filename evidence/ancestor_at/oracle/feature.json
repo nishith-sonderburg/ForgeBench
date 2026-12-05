@@ -1,0 +1,12 @@
+{
+  "test_feature.py::test_fallback": "passed",
+  "test_feature.py::test_invalid_type[1.5]": "passed",
+  "test_feature.py::test_invalid_type[1]": "passed",
+  "test_feature.py::test_invalid_type[True]": "passed",
+  "test_feature.py::test_negative": "passed",
+  "test_feature.py::test_repository_examples[call_on_close]": "passed",
+  "test_feature.py::test_repository_examples[close]": "passed",
+  "test_feature.py::test_repository_examples[ensure_object]": "passed",
+  "test_feature.py::test_repository_examples[set_parameter_source]": "passed",
+  "test_feature.py::test_tree": "passed"
+}

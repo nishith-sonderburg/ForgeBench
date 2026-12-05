@@ -1,0 +1,15 @@
+[
+  "test_feature.py::test_bounded_input",
+  "test_feature.py::test_empty",
+  "test_feature.py::test_invalid",
+  "test_feature.py::test_limit_type[-2-ValueError]",
+  "test_feature.py::test_limit_type[2.5-TypeError]",
+  "test_feature.py::test_limit_type[False-TypeError]",
+  "test_feature.py::test_order_and_generator",
+  "test_feature.py::test_polymorphism",
+  "test_feature.py::test_repository_examples[fail]",
+  "test_feature.py::test_repository_examples[get_metavar]",
+  "test_feature.py::test_repository_examples[shell_complete]",
+  "test_feature.py::test_repository_examples[to_info_dict]",
+  "test_feature.py::test_zero"
+]

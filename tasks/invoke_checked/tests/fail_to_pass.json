@@ -1,0 +1,10 @@
+[
+  "test_feature.py::test_forwarding",
+  "test_feature.py::test_mismatch",
+  "test_feature.py::test_nonzero",
+  "test_feature.py::test_output_guard",
+  "test_feature.py::test_repository_examples[get_default_prog_name]",
+  "test_feature.py::test_repository_examples[isolated_filesystem]",
+  "test_feature.py::test_repository_examples[isolation]",
+  "test_feature.py::test_repository_examples[make_env]"
+]

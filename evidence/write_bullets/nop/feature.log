@@ -1,0 +1,76 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+_________________________________ test_bullets _________________________________
+/tests/test_feature.py:5: in test_bullets
+    f.write_bullets(["alpha", "", "beta"], "* ")
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+__________________________________ test_wrap ___________________________________
+/tests/test_feature.py:11: in test_wrap
+    f.write_bullets(["one two three four five"])
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+__________________________________ test_empty __________________________________
+/tests/test_feature.py:21: in test_empty
+    f.write_bullets([])
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+______________________________ test_visible_limit ______________________________
+/tests/test_feature.py:27: in test_visible_limit
+    f.write_bullets(seq, limit=1)
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+________________________ test_limit_type[-2-ValueError] ________________________
+/tests/test_feature.py:35: in test_limit_type
+    HelpFormatter().write_bullets(['A'], limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+_______________________ test_limit_type[False-TypeError] _______________________
+/tests/test_feature.py:35: in test_limit_type
+    HelpFormatter().write_bullets(['A'], limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+________________________ test_limit_type[2.5-TypeError] ________________________
+/tests/test_feature.py:35: in test_limit_type
+    HelpFormatter().write_bullets(['A'], limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+__________________________________ test_zero ___________________________________
+/tests/test_feature.py:39: in test_zero
+    f.write_bullets(['A'], limit=0)
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+_______________________ test_repository_examples[write] ________________________
+/tests/test_feature.py:49: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+_______________________ test_repository_examples[dedent] _______________________
+/tests/test_feature.py:49: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+____________________ test_repository_examples[write_usage] _____________________
+/tests/test_feature.py:49: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+______________________ test_repository_examples[section] _______________________
+/tests/test_feature.py:49: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_bullets - AttributeError: 'HelpFormatte...
+FAILED ../tests/test_feature.py::test_wrap - AttributeError: 'HelpFormatter' ...
+FAILED ../tests/test_feature.py::test_empty - AttributeError: 'HelpFormatter'...
+FAILED ../tests/test_feature.py::test_visible_limit - AttributeError: 'HelpFo...
+FAILED ../tests/test_feature.py::test_limit_type[-2-ValueError] - AttributeEr...
+FAILED ../tests/test_feature.py::test_limit_type[False-TypeError] - Attribute...
+FAILED ../tests/test_feature.py::test_limit_type[2.5-TypeError] - AttributeEr...
+FAILED ../tests/test_feature.py::test_zero - AttributeError: 'HelpFormatter' ...
+FAILED ../tests/test_feature.py::test_repository_examples[write] - AttributeE...
+FAILED ../tests/test_feature.py::test_repository_examples[dedent] - Attribute...
+FAILED ../tests/test_feature.py::test_repository_examples[write_usage] - Attr...
+FAILED ../tests/test_feature.py::test_repository_examples[section] - Attribut...
+12 failed in 0.09s

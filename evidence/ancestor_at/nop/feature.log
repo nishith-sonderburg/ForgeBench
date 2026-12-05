@@ -1,0 +1,64 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+__________________________________ test_tree ___________________________________
+/tests/test_feature.py:8: in test_tree
+    assert leaf.ancestor_at(0) is leaf
+           ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+________________________________ test_negative _________________________________
+/tests/test_feature.py:16: in test_negative
+    click.Context(click.Command("x")).ancestor_at(-1)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+___________________________ test_invalid_type[True] ____________________________
+/tests/test_feature.py:21: in test_invalid_type
+    click.Context(click.Command("x")).ancestor_at(level)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+____________________________ test_invalid_type[1.5] ____________________________
+/tests/test_feature.py:21: in test_invalid_type
+    click.Context(click.Command("x")).ancestor_at(level)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+_____________________________ test_invalid_type[1] _____________________________
+/tests/test_feature.py:21: in test_invalid_type
+    click.Context(click.Command("x")).ancestor_at(level)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+________________________________ test_fallback _________________________________
+/tests/test_feature.py:26: in test_fallback
+    assert c.ancestor_at(8, default=sentinel) is sentinel
+           ^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+___________________ test_repository_examples[call_on_close] ____________________
+/tests/test_feature.py:38: in test_repository_examples
+    assert ctx.ancestor_at(size) is ctx.find_root()
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+________________ test_repository_examples[set_parameter_source] ________________
+/tests/test_feature.py:38: in test_repository_examples
+    assert ctx.ancestor_at(size) is ctx.find_root()
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+_______________________ test_repository_examples[close] ________________________
+/tests/test_feature.py:38: in test_repository_examples
+    assert ctx.ancestor_at(size) is ctx.find_root()
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+___________________ test_repository_examples[ensure_object] ____________________
+/tests/test_feature.py:38: in test_repository_examples
+    assert ctx.ancestor_at(size) is ctx.find_root()
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'ancestor_at'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_tree - AttributeError: 'Context' object...
+FAILED ../tests/test_feature.py::test_negative - AttributeError: 'Context' ob...
+FAILED ../tests/test_feature.py::test_invalid_type[True] - AttributeError: 'C...
+FAILED ../tests/test_feature.py::test_invalid_type[1.5] - AttributeError: 'Co...
+FAILED ../tests/test_feature.py::test_invalid_type[1] - AttributeError: 'Cont...
+FAILED ../tests/test_feature.py::test_fallback - AttributeError: 'Context' ob...
+FAILED ../tests/test_feature.py::test_repository_examples[call_on_close] - At...
+FAILED ../tests/test_feature.py::test_repository_examples[set_parameter_source]
+FAILED ../tests/test_feature.py::test_repository_examples[close] - AttributeE...
+FAILED ../tests/test_feature.py::test_repository_examples[ensure_object] - At...
+10 failed in 0.09s

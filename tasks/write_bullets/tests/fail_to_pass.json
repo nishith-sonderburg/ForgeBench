@@ -1,0 +1,14 @@
+[
+  "test_feature.py::test_bullets",
+  "test_feature.py::test_empty",
+  "test_feature.py::test_limit_type[-2-ValueError]",
+  "test_feature.py::test_limit_type[2.5-TypeError]",
+  "test_feature.py::test_limit_type[False-TypeError]",
+  "test_feature.py::test_repository_examples[dedent]",
+  "test_feature.py::test_repository_examples[section]",
+  "test_feature.py::test_repository_examples[write]",
+  "test_feature.py::test_repository_examples[write_usage]",
+  "test_feature.py::test_visible_limit",
+  "test_feature.py::test_wrap",
+  "test_feature.py::test_zero"
+]

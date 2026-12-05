@@ -1,0 +1,20 @@
+.F.F....                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________________ test_nonzero _________________________________
+/out/generated/invoke_checked/tests/test_feature.py:19: in test_nonzero
+    assert CliRunner().invoke_checked(bad, expected_exit_code=7).exit_code == 7
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/testing.py:801: in invoke_checked
+    raise AssertionError(f'Expected exit code {expected_exit_code}, got {result.exit_code}: {result.output}')
+E   AssertionError: Expected exit code 7, got 7: failure
+______________________________ test_output_guard _______________________________
+/out/generated/invoke_checked/tests/test_feature.py:28: in test_output_guard
+    assert runner.invoke_checked(bad, expected_exit_code=7, contains="ail").exit_code == 7
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/testing.py:801: in invoke_checked
+    raise AssertionError(f'Expected exit code {expected_exit_code}, got {result.exit_code}: {result.output}')
+E   AssertionError: Expected exit code 7, got 7: failure
+=========================== short test summary info ============================
+FAILED ../../../out/generated/invoke_checked/tests/test_feature.py::test_nonzero
+FAILED ../../../out/generated/invoke_checked/tests/test_feature.py::test_output_guard
+2 failed, 6 passed in 0.08s

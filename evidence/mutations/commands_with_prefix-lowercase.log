@@ -1,0 +1,12 @@
+.F..........                                                             [100%]
+=================================== FAILURES ===================================
+________________________________ test_casefold _________________________________
+/out/generated/commands_with_prefix/tests/test_feature.py:18: in test_casefold
+    assert g.commands_with_prefix(click.Context(g), "STRASSE", ignore_case=True) == ["Straße"]
+E   AssertionError: assert [] == ['Straße']
+E     
+E     Right contains one more item: 'Straße'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED ../../../out/generated/commands_with_prefix/tests/test_feature.py::test_casefold
+1 failed, 11 passed in 0.06s

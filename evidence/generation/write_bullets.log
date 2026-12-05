@@ -1,0 +1,76 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+_________________________________ test_bullets _________________________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:5: in test_bullets
+    f.write_bullets(["alpha", "", "beta"], "* ")
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+__________________________________ test_wrap ___________________________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:11: in test_wrap
+    f.write_bullets(["one two three four five"])
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+__________________________________ test_empty __________________________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:21: in test_empty
+    f.write_bullets([])
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+______________________________ test_visible_limit ______________________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:27: in test_visible_limit
+    f.write_bullets(seq, limit=1)
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+________________________ test_limit_type[-2-ValueError] ________________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:35: in test_limit_type
+    HelpFormatter().write_bullets(['A'], limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+_______________________ test_limit_type[False-TypeError] _______________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:35: in test_limit_type
+    HelpFormatter().write_bullets(['A'], limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+________________________ test_limit_type[2.5-TypeError] ________________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:35: in test_limit_type
+    HelpFormatter().write_bullets(['A'], limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+__________________________________ test_zero ___________________________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:39: in test_zero
+    f.write_bullets(['A'], limit=0)
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+_______________________ test_repository_examples[write] ________________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:49: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+_______________________ test_repository_examples[dedent] _______________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:49: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+____________________ test_repository_examples[write_usage] _____________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:49: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+______________________ test_repository_examples[section] _______________________
+/out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py:49: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+=========================== short test summary info ============================
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_bullets
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_wrap
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_empty
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_visible_limit
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_limit_type[-2-ValueError]
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_limit_type[False-TypeError]
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_limit_type[2.5-TypeError]
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_zero
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_repository_examples[write]
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_repository_examples[dedent]
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_repository_examples[write_usage]
+FAILED ../out/tmpred1b0f1/batch/write_bullets/tests/test_feature.py::test_repository_examples[section]
+12 failed in 0.09s

@@ -1,0 +1,54 @@
+F....FFFFF                                                               [100%]
+=================================== FAILURES ===================================
+__________________________________ test_tree ___________________________________
+/out/generated/ancestor_at/tests/test_feature.py:8: in test_tree
+    assert leaf.ancestor_at(0) is leaf
+E   assert <click.core.Context object at 0x7fa936663620> is <click.core.Context object at 0x7fa936692420>
+E    +  where <click.core.Context object at 0x7fa936663620> = ancestor_at(0)
+E    +    where ancestor_at = <click.core.Context object at 0x7fa936692420>.ancestor_at
+________________________________ test_fallback _________________________________
+/out/generated/ancestor_at/tests/test_feature.py:27: in test_fallback
+    assert c.ancestor_at(0, default=sentinel) is c
+E   assert [] is <click.core.Context object at 0x7fa936691bb0>
+E    +  where [] = ancestor_at(0, default=[])
+E    +    where ancestor_at = <click.core.Context object at 0x7fa936691bb0>.ancestor_at
+___________________ test_repository_examples[call_on_close] ____________________
+/out/generated/ancestor_at/tests/test_feature.py:38: in test_repository_examples
+    assert ctx.ancestor_at(size) is ctx.find_root()
+E   assert None is <click.core.Context object at 0x7fa936693710>
+E    +  where None = ancestor_at(13)
+E    +    where ancestor_at = <click.core.Context object at 0x7fa936693e90>.ancestor_at
+E    +  and   <click.core.Context object at 0x7fa936693710> = find_root()
+E    +    where find_root = <click.core.Context object at 0x7fa936693e90>.find_root
+________________ test_repository_examples[set_parameter_source] ________________
+/out/generated/ancestor_at/tests/test_feature.py:38: in test_repository_examples
+    assert ctx.ancestor_at(size) is ctx.find_root()
+E   assert None is <click.core.Context object at 0x7fa936693020>
+E    +  where None = ancestor_at(20)
+E    +    where ancestor_at = <click.core.Context object at 0x7fa936694b90>.ancestor_at
+E    +  and   <click.core.Context object at 0x7fa936693020> = find_root()
+E    +    where find_root = <click.core.Context object at 0x7fa936694b90>.find_root
+_______________________ test_repository_examples[close] ________________________
+/out/generated/ancestor_at/tests/test_feature.py:38: in test_repository_examples
+    assert ctx.ancestor_at(size) is ctx.find_root()
+E   assert None is <click.core.Context object at 0x7fa936695520>
+E    +  where None = ancestor_at(5)
+E    +    where ancestor_at = <click.core.Context object at 0x7fa936695880>.ancestor_at
+E    +  and   <click.core.Context object at 0x7fa936695520> = find_root()
+E    +    where find_root = <click.core.Context object at 0x7fa936695880>.find_root
+___________________ test_repository_examples[ensure_object] ____________________
+/out/generated/ancestor_at/tests/test_feature.py:38: in test_repository_examples
+    assert ctx.ancestor_at(size) is ctx.find_root()
+E   assert None is <click.core.Context object at 0x7fa9366d82c0>
+E    +  where None = ancestor_at(13)
+E    +    where ancestor_at = <click.core.Context object at 0x7fa9366d8aa0>.ancestor_at
+E    +  and   <click.core.Context object at 0x7fa9366d82c0> = find_root()
+E    +    where find_root = <click.core.Context object at 0x7fa9366d8aa0>.find_root
+=========================== short test summary info ============================
+FAILED ../../../out/generated/ancestor_at/tests/test_feature.py::test_tree - ...
+FAILED ../../../out/generated/ancestor_at/tests/test_feature.py::test_fallback
+FAILED ../../../out/generated/ancestor_at/tests/test_feature.py::test_repository_examples[call_on_close]
+FAILED ../../../out/generated/ancestor_at/tests/test_feature.py::test_repository_examples[set_parameter_source]
+FAILED ../../../out/generated/ancestor_at/tests/test_feature.py::test_repository_examples[close]
+FAILED ../../../out/generated/ancestor_at/tests/test_feature.py::test_repository_examples[ensure_object]
+6 failed, 4 passed in 0.07s

@@ -1,0 +1,14 @@
+{
+  "test_feature.py::test_bullets": "passed",
+  "test_feature.py::test_empty": "passed",
+  "test_feature.py::test_limit_type[-2-ValueError]": "passed",
+  "test_feature.py::test_limit_type[2.5-TypeError]": "passed",
+  "test_feature.py::test_limit_type[False-TypeError]": "passed",
+  "test_feature.py::test_repository_examples[dedent]": "passed",
+  "test_feature.py::test_repository_examples[section]": "passed",
+  "test_feature.py::test_repository_examples[write]": "passed",
+  "test_feature.py::test_repository_examples[write_usage]": "passed",
+  "test_feature.py::test_visible_limit": "failed",
+  "test_feature.py::test_wrap": "passed",
+  "test_feature.py::test_zero": "passed"
+}

@@ -1,0 +1,46 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_________________________________ test_bullets _________________________________
+/tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py:5: in test_bullets
+    f.write_bullets(["alpha", "", "beta"], "* ")
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+__________________________________ test_wrap ___________________________________
+/tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py:11: in test_wrap
+    f.write_bullets(["one two three four five"])
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+__________________________________ test_empty __________________________________
+/tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py:21: in test_empty
+    f.write_bullets([])
+    ^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+_______________________ test_repository_examples[write] ________________________
+/tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py:31: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+_______________________ test_repository_examples[dedent] _______________________
+/tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py:31: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+____________________ test_repository_examples[write_usage] _____________________
+/tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py:31: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+______________________ test_repository_examples[section] _______________________
+/tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py:31: in test_repository_examples
+    formatter.write_bullets(iter([label, label]), bullet="+ ")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'HelpFormatter' object has no attribute 'write_bullets'
+=========================== short test summary info ============================
+FAILED ../tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py::test_bullets
+FAILED ../tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py::test_wrap
+FAILED ../tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py::test_empty
+FAILED ../tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py::test_repository_examples[write]
+FAILED ../tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py::test_repository_examples[dedent]
+FAILED ../tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py::test_repository_examples[write_usage]
+FAILED ../tmp/tmp2guo1gsv/alternate/write_bullets/tests/test_feature.py::test_repository_examples[section]
+7 failed in 0.07s

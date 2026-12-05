@@ -1,0 +1,14 @@
+{
+  "test_feature.py::test_casefold": "failed",
+  "test_feature.py::test_empty_and_order": "failed",
+  "test_feature.py::test_limit_after_match": "failed",
+  "test_feature.py::test_limit_type[-2-ValueError]": "failed",
+  "test_feature.py::test_limit_type[2.5-TypeError]": "failed",
+  "test_feature.py::test_limit_type[False-TypeError]": "failed",
+  "test_feature.py::test_prefix": "failed",
+  "test_feature.py::test_repository_examples[collect_usage_pieces]": "failed",
+  "test_feature.py::test_repository_examples[format_commands]": "failed",
+  "test_feature.py::test_repository_examples[parse_args]": "failed",
+  "test_feature.py::test_repository_examples[result_callback]": "failed",
+  "test_feature.py::test_zero": "failed"
+}

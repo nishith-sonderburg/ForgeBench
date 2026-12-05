@@ -1,0 +1,21 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -956,6 +956,18 @@
+         """
+         return self._parameter_source.get(name)
+ 
++    def ancestor_at(self, levels=1, *, default=None):
++        if isinstance(levels, bool) or not isinstance(levels, int):
++            raise TypeError('levels must be an integer')
++        if levels < 0:
++            raise ValueError('levels must be nonnegative')
++        ctx = self
++        for _ in range(levels):
++            if ctx.parent is None:
++                return default
++            ctx = ctx.parent
++        return ctx
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in

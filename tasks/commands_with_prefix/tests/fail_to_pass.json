@@ -1,0 +1,14 @@
+[
+  "test_feature.py::test_casefold",
+  "test_feature.py::test_empty_and_order",
+  "test_feature.py::test_limit_after_match",
+  "test_feature.py::test_limit_type[-2-ValueError]",
+  "test_feature.py::test_limit_type[2.5-TypeError]",
+  "test_feature.py::test_limit_type[False-TypeError]",
+  "test_feature.py::test_prefix",
+  "test_feature.py::test_repository_examples[collect_usage_pieces]",
+  "test_feature.py::test_repository_examples[format_commands]",
+  "test_feature.py::test_repository_examples[parse_args]",
+  "test_feature.py::test_repository_examples[result_callback]",
+  "test_feature.py::test_zero"
+]

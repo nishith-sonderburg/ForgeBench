@@ -1,0 +1,52 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+___________________________ test_order_and_generator ___________________________
+/tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py:5: in test_order_and_generator
+    assert click.INT.convert_many(iter(["3", "-2", "0"])) == (3, -2, 0)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+__________________________________ test_empty __________________________________
+/tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py:8: in test_empty
+    assert click.INT.convert_many([]) == ()
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+_________________________________ test_invalid _________________________________
+/tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py:12: in test_invalid
+    click.INT.convert_many(["2", "bad"])
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+______________________________ test_polymorphism _______________________________
+/tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py:19: in test_polymorphism
+    assert Custom().convert_many([1], marker, marker) == ((1, marker, marker),)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Custom' object has no attribute 'convert_many'
+________________________ test_repository_examples[fail] ________________________
+/tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py:27: in test_repository_examples
+    assert click.INT.convert_many(iter(items)) == tuple(click.INT.convert(x, None, None) for x in items)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+___________________ test_repository_examples[shell_complete] ___________________
+/tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py:27: in test_repository_examples
+    assert click.INT.convert_many(iter(items)) == tuple(click.INT.convert(x, None, None) for x in items)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+____________________ test_repository_examples[get_metavar] _____________________
+/tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py:27: in test_repository_examples
+    assert click.INT.convert_many(iter(items)) == tuple(click.INT.convert(x, None, None) for x in items)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+____________________ test_repository_examples[to_info_dict] ____________________
+/tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py:27: in test_repository_examples
+    assert click.INT.convert_many(iter(items)) == tuple(click.INT.convert(x, None, None) for x in items)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+=========================== short test summary info ============================
+FAILED ../tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py::test_order_and_generator
+FAILED ../tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py::test_empty
+FAILED ../tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py::test_invalid
+FAILED ../tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py::test_polymorphism
+FAILED ../tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py::test_repository_examples[fail]
+FAILED ../tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py::test_repository_examples[shell_complete]
+FAILED ../tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py::test_repository_examples[get_metavar]
+FAILED ../tmp/tmp2guo1gsv/alternate/convert_many/tests/test_feature.py::test_repository_examples[to_info_dict]
+8 failed in 0.08s

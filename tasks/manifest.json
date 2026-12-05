@@ -1,0 +1,57 @@
+[
+  {
+    "anchor": "src/click/types.py:179 ParamType.convert",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "feature": "ParamType.convert_many",
+    "patch_sha256": "c260745293d2a4c6490fabe0fdc0f95c6a020326d9cd4daf0d4c6c34a36ebf02",
+    "policy": true,
+    "probes": 13,
+    "regressions": 2434,
+    "skips": 25,
+    "task": "convert_many"
+  },
+  {
+    "anchor": "src/click/testing.py:595 CliRunner.invoke",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "feature": "CliRunner.invoke_checked",
+    "patch_sha256": "ce4f50ce1384da411eb49f8205a6eb443ccf66018ce2a97bfca6da2ae1dd6cc2",
+    "policy": true,
+    "probes": 8,
+    "regressions": 2434,
+    "skips": 25,
+    "task": "invoke_checked"
+  },
+  {
+    "anchor": "src/click/formatting.py:213 HelpFormatter.write_text",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "feature": "HelpFormatter.write_bullets",
+    "patch_sha256": "4b6303290940bccbbfc3beec9f57212804ce7d81389d15a15e1ebd5585f7694b",
+    "policy": true,
+    "probes": 12,
+    "regressions": 2434,
+    "skips": 25,
+    "task": "write_bullets"
+  },
+  {
+    "anchor": "src/click/core.py:737 Context.find_root",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "feature": "Context.ancestor_at",
+    "patch_sha256": "0c40f08858664dc0ff00a62e33cca2f628b7d17a525ebdf4e800cca070b25f6c",
+    "policy": true,
+    "probes": 10,
+    "regressions": 2434,
+    "skips": 25,
+    "task": "ancestor_at"
+  },
+  {
+    "anchor": "src/click/core.py:1965 Group.list_commands",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "feature": "Group.commands_with_prefix",
+    "patch_sha256": "39fb435b1461826ee4252c2291f02ffc953b99ffa01b7fc2934e76988fe8c17c",
+    "policy": true,
+    "probes": 12,
+    "regressions": 2434,
+    "skips": 25,
+    "task": "commands_with_prefix"
+  }
+]

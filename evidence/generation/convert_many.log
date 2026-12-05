@@ -1,0 +1,82 @@
+FFFFFFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+___________________________ test_order_and_generator ___________________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:5: in test_order_and_generator
+    assert click.INT.convert_many(iter(["3", "-2", "0"])) == (3, -2, 0)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+__________________________________ test_empty __________________________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:8: in test_empty
+    assert click.INT.convert_many([]) == ()
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+_________________________________ test_invalid _________________________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:12: in test_invalid
+    click.INT.convert_many(["2", "bad"])
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+______________________________ test_polymorphism _______________________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:19: in test_polymorphism
+    assert Custom().convert_many([1], marker, marker) == ((1, marker, marker),)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Custom' object has no attribute 'convert_many'
+______________________________ test_bounded_input ______________________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:23: in test_bounded_input
+    assert click.INT.convert_many(seq, limit=2) == (1, 2)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+________________________ test_limit_type[-2-ValueError] ________________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:30: in test_limit_type
+    click.INT.convert_many(['4'], limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+_______________________ test_limit_type[False-TypeError] _______________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:30: in test_limit_type
+    click.INT.convert_many(['4'], limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+________________________ test_limit_type[2.5-TypeError] ________________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:30: in test_limit_type
+    click.INT.convert_many(['4'], limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+__________________________________ test_zero ___________________________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:33: in test_zero
+    assert click.INT.convert_many(['bad'], limit=0) == ()
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+________________________ test_repository_examples[fail] ________________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:41: in test_repository_examples
+    assert click.INT.convert_many(iter(items)) == tuple(click.INT.convert(x, None, None) for x in items)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+___________________ test_repository_examples[shell_complete] ___________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:41: in test_repository_examples
+    assert click.INT.convert_many(iter(items)) == tuple(click.INT.convert(x, None, None) for x in items)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+____________________ test_repository_examples[get_metavar] _____________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:41: in test_repository_examples
+    assert click.INT.convert_many(iter(items)) == tuple(click.INT.convert(x, None, None) for x in items)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+____________________ test_repository_examples[to_info_dict] ____________________
+/out/tmpred1b0f1/batch/convert_many/tests/test_feature.py:41: in test_repository_examples
+    assert click.INT.convert_many(iter(items)) == tuple(click.INT.convert(x, None, None) for x in items)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'IntParamType' object has no attribute 'convert_many'
+=========================== short test summary info ============================
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_order_and_generator
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_empty
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_invalid
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_polymorphism
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_bounded_input
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_limit_type[-2-ValueError]
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_limit_type[False-TypeError]
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_limit_type[2.5-TypeError]
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_zero
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_repository_examples[fail]
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_repository_examples[shell_complete]
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_repository_examples[get_metavar]
+FAILED ../out/tmpred1b0f1/batch/convert_many/tests/test_feature.py::test_repository_examples[to_info_dict]
+13 failed in 0.09s

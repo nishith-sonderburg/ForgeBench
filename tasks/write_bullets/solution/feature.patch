@@ -1,0 +1,25 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -298,6 +298,22 @@
+         """Returns the buffer contents."""
+         return "".join(self.buffer)
+ 
++    def write_bullets(self, items, bullet='- ', *, limit=None):
++        if limit is not None:
++            if isinstance(limit, bool) or not isinstance(limit, int):
++                raise TypeError('limit must be an integer')
++            if limit < 0:
++                raise ValueError('limit must be nonnegative')
++        if limit is not None:
++            from itertools import islice
++            items = islice(filter(None, items), limit)
++        from textwrap import TextWrapper
++        prefix = ' ' * self.current_indent
++        wrapper = TextWrapper(width=max(self.width, len(prefix + bullet) + 1), initial_indent=prefix + bullet, subsequent_indent=prefix + ' ' * len(bullet))
++        for item in items:
++            if item:
++                self.write(wrapper.fill(item) + '\n')
++
+ 
+ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+     """Given a list of option strings this joins them in the most appropriate

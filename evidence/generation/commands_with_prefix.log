@@ -1,0 +1,76 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+_________________________________ test_prefix __________________________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:13: in test_prefix
+    assert g.commands_with_prefix(ctx, "st") == ["status", "start"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+________________________________ test_casefold _________________________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:18: in test_casefold
+    assert g.commands_with_prefix(click.Context(g), "STRASSE", ignore_case=True) == ["Straße"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+_____________________________ test_empty_and_order _____________________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:23: in test_empty_and_order
+    assert g.commands_with_prefix(ctx, "") == g.list_commands(ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+____________________________ test_limit_after_match ____________________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:28: in test_limit_after_match
+    assert g.commands_with_prefix(ctx, "ST", ignore_case=True, limit=1) == ["status"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+________________________ test_limit_type[-2-ValueError] ________________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:35: in test_limit_type
+    DynamicGroup('g').commands_with_prefix(None, 'st', limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+_______________________ test_limit_type[False-TypeError] _______________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:35: in test_limit_type
+    DynamicGroup('g').commands_with_prefix(None, 'st', limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+________________________ test_limit_type[2.5-TypeError] ________________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:35: in test_limit_type
+    DynamicGroup('g').commands_with_prefix(None, 'st', limit=value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+__________________________________ test_zero ___________________________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:38: in test_zero
+    assert DynamicGroup('g').commands_with_prefix(None, '', limit=0) == []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+__________________ test_repository_examples[format_commands] ___________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:49: in test_repository_examples
+    assert g.commands_with_prefix(ctx, label+"-") == [label+"-a", label+"-b"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'commands_with_prefix'
+__________________ test_repository_examples[result_callback] ___________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:49: in test_repository_examples
+    assert g.commands_with_prefix(ctx, label+"-") == [label+"-a", label+"-b"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'commands_with_prefix'
+________________ test_repository_examples[collect_usage_pieces] ________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:49: in test_repository_examples
+    assert g.commands_with_prefix(ctx, label+"-") == [label+"-a", label+"-b"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'commands_with_prefix'
+_____________________ test_repository_examples[parse_args] _____________________
+/out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py:49: in test_repository_examples
+    assert g.commands_with_prefix(ctx, label+"-") == [label+"-a", label+"-b"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'commands_with_prefix'
+=========================== short test summary info ============================
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_prefix
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_casefold
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_empty_and_order
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_limit_after_match
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_limit_type[-2-ValueError]
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_limit_type[False-TypeError]
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_limit_type[2.5-TypeError]
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_zero
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_repository_examples[format_commands]
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_repository_examples[result_callback]
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_repository_examples[collect_usage_pieces]
+FAILED ../out/tmpred1b0f1/batch/commands_with_prefix/tests/test_feature.py::test_repository_examples[parse_args]
+12 failed in 0.11s

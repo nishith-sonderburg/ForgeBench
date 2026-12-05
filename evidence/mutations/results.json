@@ -1,0 +1,108 @@
+[
+  {
+    "task": "convert_many",
+    "fault": "eager",
+    "failed": [
+      "test_feature.py::test_bounded_input"
+    ],
+    "tests": 13,
+    "old": "islice(values, limit)",
+    "new": "islice(list(values), limit)"
+  },
+  {
+    "task": "convert_many",
+    "fault": "context-loss",
+    "failed": [
+      "test_feature.py::test_polymorphism"
+    ],
+    "tests": 13,
+    "old": "self.convert(value, param, ctx)",
+    "new": "self.convert(value, None, None)"
+  },
+  {
+    "task": "invoke_checked",
+    "fault": "ignore-output",
+    "failed": [
+      "test_feature.py::test_output_guard"
+    ],
+    "tests": 8,
+    "old": "contains not in result.output",
+    "new": "False"
+  },
+  {
+    "task": "invoke_checked",
+    "fault": "always-zero",
+    "failed": [
+      "test_feature.py::test_nonzero",
+      "test_feature.py::test_output_guard"
+    ],
+    "tests": 8,
+    "old": "result.exit_code != expected_exit_code",
+    "new": "result.exit_code != 0"
+  },
+  {
+    "task": "write_bullets",
+    "fault": "count-empty",
+    "failed": [
+      "test_feature.py::test_visible_limit"
+    ],
+    "tests": 12,
+    "old": "islice(filter(None, items), limit)",
+    "new": "islice(items, limit)"
+  },
+  {
+    "task": "write_bullets",
+    "fault": "lost-indent",
+    "failed": [
+      "test_feature.py::test_wrap"
+    ],
+    "tests": 12,
+    "old": "subsequent_indent=prefix + ",
+    "new": "subsequent_indent="
+  },
+  {
+    "task": "ancestor_at",
+    "fault": "falsey-default",
+    "failed": [
+      "test_feature.py::test_fallback"
+    ],
+    "tests": 10,
+    "old": "return default",
+    "new": "return default or None"
+  },
+  {
+    "task": "ancestor_at",
+    "fault": "off-by-one",
+    "failed": [
+      "test_feature.py::test_fallback",
+      "test_feature.py::test_repository_examples[call_on_close]",
+      "test_feature.py::test_repository_examples[close]",
+      "test_feature.py::test_repository_examples[ensure_object]",
+      "test_feature.py::test_repository_examples[set_parameter_source]",
+      "test_feature.py::test_tree"
+    ],
+    "tests": 10,
+    "old": "range(levels)",
+    "new": "range(levels + 1)"
+  },
+  {
+    "task": "commands_with_prefix",
+    "fault": "lowercase",
+    "failed": [
+      "test_feature.py::test_casefold"
+    ],
+    "tests": 12,
+    "old": "name.casefold().startswith",
+    "new": "name.lower().startswith"
+  },
+  {
+    "task": "commands_with_prefix",
+    "fault": "early-limit",
+    "failed": [
+      "test_feature.py::test_limit_after_match"
+    ],
+    "tests": 12,
+    "old": "names = self.list_commands(ctx)",
+    "new": "names = self.list_commands(ctx)[:limit]"
+  }
+]

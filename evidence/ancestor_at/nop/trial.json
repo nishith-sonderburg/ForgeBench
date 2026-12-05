@@ -1,0 +1,13 @@
+{
+  "id": "e5fc09af-1720-44e5-a4b8-0e71d4d789f9",
+  "task_name": "ancestor_at",
+  "task_checksum": "ab74722180d9490fbc8806aa611a0ea85e3b53178726290911efefcff4ebc32d",
+  "started_at": "2026-12-05T07:51:23.729021Z",
+  "finished_at": "2026-12-05T07:51:45.005082Z",
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "exception_info": null
+}

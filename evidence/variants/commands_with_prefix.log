@@ -1,0 +1,46 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_________________________________ test_prefix __________________________________
+/tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py:13: in test_prefix
+    assert g.commands_with_prefix(ctx, "st") == ["status", "start"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+________________________________ test_casefold _________________________________
+/tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py:18: in test_casefold
+    assert g.commands_with_prefix(click.Context(g), "STRASSE", ignore_case=True) == ["Straße"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+_____________________________ test_empty_and_order _____________________________
+/tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py:23: in test_empty_and_order
+    assert g.commands_with_prefix(ctx, "") == g.list_commands(ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DynamicGroup' object has no attribute 'commands_with_prefix'
+__________________ test_repository_examples[format_commands] ___________________
+/tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py:34: in test_repository_examples
+    assert g.commands_with_prefix(ctx, label+"-") == [label+"-a", label+"-b"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'commands_with_prefix'
+__________________ test_repository_examples[result_callback] ___________________
+/tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py:34: in test_repository_examples
+    assert g.commands_with_prefix(ctx, label+"-") == [label+"-a", label+"-b"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'commands_with_prefix'
+________________ test_repository_examples[collect_usage_pieces] ________________
+/tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py:34: in test_repository_examples
+    assert g.commands_with_prefix(ctx, label+"-") == [label+"-a", label+"-b"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'commands_with_prefix'
+_____________________ test_repository_examples[parse_args] _____________________
+/tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py:34: in test_repository_examples
+    assert g.commands_with_prefix(ctx, label+"-") == [label+"-a", label+"-b"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'commands_with_prefix'
+=========================== short test summary info ============================
+FAILED ../tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py::test_prefix
+FAILED ../tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py::test_casefold
+FAILED ../tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py::test_empty_and_order
+FAILED ../tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py::test_repository_examples[format_commands]
+FAILED ../tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py::test_repository_examples[result_callback]
+FAILED ../tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py::test_repository_examples[collect_usage_pieces]
+FAILED ../tmp/tmp2guo1gsv/alternate/commands_with_prefix/tests/test_feature.py::test_repository_examples[parse_args]
+7 failed in 0.09s

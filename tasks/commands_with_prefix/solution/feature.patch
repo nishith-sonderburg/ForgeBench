@@ -1,0 +1,21 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2130,6 +2130,18 @@
+         results.extend(super().shell_complete(ctx, incomplete))
+         return results
+ 
++    def commands_with_prefix(self, ctx, prefix, *, ignore_case=False, limit=None):
++        if limit is not None:
++            if isinstance(limit, bool) or not isinstance(limit, int):
++                raise TypeError('limit must be an integer')
++            if limit < 0:
++                raise ValueError('limit must be nonnegative')
++        names = self.list_commands(ctx)
++        if ignore_case:
++            prefix = prefix.casefold()
++            return [name for name in names if name.casefold().startswith(prefix)][:limit]
++        return [name for name in names if name.startswith(prefix)][:limit]
++
+ 
+ class _MultiCommand(Group, metaclass=_FakeSubclassCheck):
+     """

@@ -1,0 +1,13 @@
+{
+  "id": "77e7cce9-6376-40d4-98d6-f5c344134c08",
+  "task_name": "convert_many",
+  "task_checksum": "e59b3fba6b43f051dbd782f22f03765d161321e68b4d800ca8f20ddb471df341",
+  "started_at": "2026-12-05T07:48:43.513939Z",
+  "finished_at": "2026-12-05T07:49:07.467069Z",
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "exception_info": null
+}

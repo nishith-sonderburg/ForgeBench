@@ -1,0 +1,10 @@
+....F........                                                            [100%]
+=================================== FAILURES ===================================
+______________________________ test_bounded_input ______________________________
+/out/generated/convert_many/tests/test_feature.py:24: in test_bounded_input
+    assert next(seq) == "bad"
+           ^^^^^^^^^
+E   StopIteration
+=========================== short test summary info ============================
+FAILED ../../../out/generated/convert_many/tests/test_feature.py::test_bounded_input
+1 failed, 12 passed in 0.06s

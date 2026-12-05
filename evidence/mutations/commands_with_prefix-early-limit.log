@@ -1,0 +1,12 @@
+...F........                                                             [100%]
+=================================== FAILURES ===================================
+____________________________ test_limit_after_match ____________________________
+/out/generated/commands_with_prefix/tests/test_feature.py:28: in test_limit_after_match
+    assert g.commands_with_prefix(ctx, "ST", ignore_case=True, limit=1) == ["status"]
+E   AssertionError: assert [] == ['status']
+E     
+E     Right contains one more item: 'status'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED ../../../out/generated/commands_with_prefix/tests/test_feature.py::test_limit_after_match
+1 failed, 11 passed in 0.06s

@@ -1,0 +1,11 @@
+...F........                                                             [100%]
+=================================== FAILURES ===================================
+______________________________ test_visible_limit ______________________________
+/out/generated/write_bullets/tests/test_feature.py:28: in test_visible_limit
+    assert f.getvalue() == "- X\n"
+E   AssertionError: assert '' == '- X\n'
+E     
+E     - - X
+=========================== short test summary info ============================
+FAILED ../../../out/generated/write_bullets/tests/test_feature.py::test_visible_limit
+1 failed, 11 passed in 0.06s

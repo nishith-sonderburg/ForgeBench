@@ -1,0 +1,10 @@
+{
+  "test_feature.py::test_forwarding": "failed",
+  "test_feature.py::test_mismatch": "failed",
+  "test_feature.py::test_nonzero": "failed",
+  "test_feature.py::test_output_guard": "failed",
+  "test_feature.py::test_repository_examples[get_default_prog_name]": "failed",
+  "test_feature.py::test_repository_examples[isolated_filesystem]": "failed",
+  "test_feature.py::test_repository_examples[isolation]": "failed",
+  "test_feature.py::test_repository_examples[make_env]": "failed"
+}

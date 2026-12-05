@@ -1,0 +1,52 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+_______________________________ test_forwarding ________________________________
+/out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py:16: in test_forwarding
+    assert CliRunner().invoke_checked(hello, ["--name", "Ada"]).output == "Ada\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'CliRunner' object has no attribute 'invoke_checked'
+_________________________________ test_nonzero _________________________________
+/out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py:19: in test_nonzero
+    assert CliRunner().invoke_checked(bad, expected_exit_code=7).exit_code == 7
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'CliRunner' object has no attribute 'invoke_checked'
+________________________________ test_mismatch _________________________________
+/out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py:23: in test_mismatch
+    CliRunner().invoke_checked(bad)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'CliRunner' object has no attribute 'invoke_checked'
+______________________________ test_output_guard _______________________________
+/out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py:28: in test_output_guard
+    assert runner.invoke_checked(bad, expected_exit_code=7, contains="ail").exit_code == 7
+           ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'CliRunner' object has no attribute 'invoke_checked'
+_____________________ test_repository_examples[isolation] ______________________
+/out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py:42: in test_repository_examples
+    actual = runner.invoke_checked(hello, args=["--name", label])
+             ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'CliRunner' object has no attribute 'invoke_checked'
+_______________ test_repository_examples[get_default_prog_name] ________________
+/out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py:42: in test_repository_examples
+    actual = runner.invoke_checked(hello, args=["--name", label])
+             ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'CliRunner' object has no attribute 'invoke_checked'
+______________________ test_repository_examples[make_env] ______________________
+/out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py:42: in test_repository_examples
+    actual = runner.invoke_checked(hello, args=["--name", label])
+             ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'CliRunner' object has no attribute 'invoke_checked'
+________________ test_repository_examples[isolated_filesystem] _________________
+/out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py:42: in test_repository_examples
+    actual = runner.invoke_checked(hello, args=["--name", label])
+             ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'CliRunner' object has no attribute 'invoke_checked'
+=========================== short test summary info ============================
+FAILED ../out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py::test_forwarding
+FAILED ../out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py::test_nonzero
+FAILED ../out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py::test_mismatch
+FAILED ../out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py::test_output_guard
+FAILED ../out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py::test_repository_examples[isolation]
+FAILED ../out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py::test_repository_examples[get_default_prog_name]
+FAILED ../out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py::test_repository_examples[make_env]
+FAILED ../out/tmpred1b0f1/batch/invoke_checked/tests/test_feature.py::test_repository_examples[isolated_filesystem]
+8 failed in 0.08s

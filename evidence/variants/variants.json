@@ -1,0 +1,27 @@
+[
+  {
+    "task": "convert_many",
+    "probes": 8,
+    "patch_sha256": "823a537f00129774ae98362ba97378d79e27ed683e5bbb47ac2733e4477b9522"
+  },
+  {
+    "task": "invoke_checked",
+    "probes": 7,
+    "patch_sha256": "294eff056259ccb555940ba69751fa2547321e0e642a11966051832a617d31db"
+  },
+  {
+    "task": "write_bullets",
+    "probes": 7,
+    "patch_sha256": "0da43ddfecf33c0cdb02a78ccec9088640df01cfb1c7dc54141186dc9b9e67c3"
+  },
+  {
+    "task": "ancestor_at",
+    "probes": 9,
+    "patch_sha256": "c6f22b651fdd855d8a3e85c4f4cb1d286d7be80a8dc504133fc06b91ec7a64fb"
+  },
+  {
+    "task": "commands_with_prefix",
+    "probes": 7,
+    "patch_sha256": "7c85d09cfe6c37ac75ec6da552e34fa4181f75c429c8ed962d3f1883df3273ef"
+  }
+]

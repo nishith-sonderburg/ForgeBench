@@ -1,0 +1,13 @@
+{
+  "id": "f5282816-b4f4-43a5-8988-96df55457e70",
+  "task_name": "commands_with_prefix",
+  "task_checksum": "b43571461bec9b9f0c5386e37437a60b0ecd3f43e760cd93628dcac17df278f6",
+  "started_at": "2026-12-05T07:52:15.255997Z",
+  "finished_at": "2026-12-05T07:52:36.486750Z",
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "exception_info": null
+}
