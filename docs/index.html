@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForgeBench | Walkthrough and test results</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#101923;color:#f5f8fa;font:17px/1.55 system-ui,sans-serif;max-width:1060px;padding:0 24px}a{color:#79dfcb;text-underline-offset:4px}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #334756;padding:18px 0}header b{font-size:22px}h1,h2{line-height:1.12;letter-spacing:-.04em;margin:26px 0 12px}h1{font-size:clamp(30px,4vw,48px)}h2{font-size:32px}p{color:#c2d1d9;margin:8px 0 18px}video{background:#080f16;width:100%;max-height:62vh;display:block;border:1px solid #385265;border-radius:10px}main{padding:0 0 40px}small,label{color:#abc2d1;font-size:15px}select{font:inherit;font-size:16px;padding:8px;color:#fff;background:#203346;border:1px solid #698191;max-width:100%}code,pre{font:15px/1.55 ui-monospace,monospace}pre{background:#172637;white-space:pre-wrap;padding:15px;overflow-wrap:anywhere}article{padding:16px 0;border-top:1px solid #304355}li{margin-bottom:12px;overflow-wrap:anywhere}details{margin-top:16px}summary{cursor:pointer;color:#79dfcb}#metrics{font-size:19px;font-weight:650;color:#fff;margin-top:20px}#controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#inspect{padding-top:25px}footer{border-top:1px solid #334756;color:#afc4cf;font-size:15px}button{font:inherit}#view{overflow-wrap:anywhere}
+</style>
+<header><b>ForgeBench</b><a href="https://github.com/nishith-sonderburg/ForgeBench">Source &amp; setup</a></header>
+<main><h1>How ForgeBench tests a coding task</h1>
+<p>Watch the captioned replay of a Docker run or <a href="#inspect">inspect a task’s results</a>.</p>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="demo.mp4" aria-label="ForgeBench walkthrough with on-screen captions"></video>
+<small>Silent walkthrough. <a href="demo.mp4">Open the video directly</a> or <a href="transcript.txt">read the transcript</a>.</small>
+<section id="inspect"><h2>Inspect a task</h2>
+<p>Recorded results from Harbor 0.25.0 on Click 8.5.1. Each task starts from the same clean commit.</p>
+<div id="controls"><label for="task">Feature</label><select id="task" aria-label="Choose a feature"></select></div>
+<div id="view" aria-live="polite"><p id="metrics"></p><p id="baseline"></p><article><strong>Generated instruction</strong><p id="spec"></p><details><summary>View the reference patch</summary><pre id="patch"></pre></details></article>
+<article><strong>Deliberate faults</strong><p>Each change ran separately against the feature tests. Follow a fault to its pytest log.</p><ul id="faults"></ul></article>
+<a id="source">Task package</a> &nbsp; <a id="logs">Harbor trial logs</a> &nbsp; <a id="ci">Validation run</a></div>
+</section></main><footer>Innodata AI Hackathon 2026 &nbsp; / &nbsp; Coding Task Factory</footer>
+<script>
+const el=id=>document.getElementById(id);
+const repo='https://github.com/nishith-sonderburg/ForgeBench';
+fetch('results.json').then(r=>r.json()).then(({tasks,run})=>{
+  const menu=el('task');
+  tasks.forEach((t,i)=>menu.add(new Option(t.feature,i)));
+  const show=()=>{
+    const t=tasks[Number(menu.value)];
+    const [base,fix]=t.trials;
+    el('metrics').textContent=base.probes+' feature tests   ·   Nop reward '+base.reward.toFixed(1)+'   ·   Oracle reward '+fix.reward.toFixed(1);
+    el('baseline').textContent=fix.passed.toLocaleString('en-US')+' existing tests passed in each trial. See the logs for skips and expected failures.';
+    el('spec').textContent=t.spec;
+    el('patch').textContent=t.diff;
+    el('source').href=repo+'/tree/main/tasks/'+t.task;
+    el('logs').href=repo+'/tree/main/evidence/'+t.task;
+    el('ci').href=repo+'/actions/runs/'+run;
+    el('faults').replaceChildren();
+    t.faults.forEach(f=>{
+      const li=document.createElement('li'),a=document.createElement('a'),c=document.createElement('code');
+      a.href=repo+'/blob/main/evidence/mutations/'+t.task+'-'+f.fault+'.log';
+      a.textContent=f.fault+' ('+f.failed.length+' failing)';
+      c.textContent='   '+f.old+'  →  '+f.new;
+      li.append(a,c);el('faults').append(li);
+    });
+  };
+  menu.addEventListener('change',show);show();
+}).catch(()=>{el('metrics').textContent='Results unavailable here. Open the evidence directory in the source repository.'})
+</script></html>

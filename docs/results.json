@@ -1,0 +1,296 @@
+{
+  "run": 47495830952,
+  "tasks": [
+    {
+      "anchor": "src/click/types.py:179 ParamType.convert",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "feature": "ParamType.convert_many",
+      "patch_sha256": "c260745293d2a4c6490fabe0fdc0f95c6a020326d9cd4daf0d4c6c34a36ebf02",
+      "policy": true,
+      "probes": 13,
+      "regressions": 2434,
+      "skips": 25,
+      "task": "convert_many",
+      "spec": "Add ParamType.convert_many(values, param=None, ctx=None, *, limit=None). Convert an iterable of values using the existing polymorphic convert method, in order, returning a tuple. Accept generators and empty iterables. Propagate conversion errors without swallowing them. Preserve existing convert behavior.\n\nConvert only the first limit values. Do not consume the next value. None leaves the result unbounded. Zero yields no items. Accept nonnegative integers up to sys.maxsize. Reject negative limits with ValueError and non-integers (including bool) with TypeError.\n\nWork in /app. Preserve existing behavior. Do not modify tests or test configuration.\n",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -237,6 +237,17 @@\n         .. versionadded:: 8.0\n         \"\"\"\n         return []\n+\n+    def convert_many(self, values, param=None, ctx=None, *, limit=None):\n+        if limit is not None:\n+            if isinstance(limit, bool) or not isinstance(limit, int):\n+                raise TypeError('limit must be an integer')\n+            if limit < 0:\n+                raise ValueError('limit must be nonnegative')\n+        if limit is not None:\n+            from itertools import islice\n+            values = islice(values, limit)\n+        return tuple((self.convert(value, param, ctx) for value in values))\n \n \n class CompositeParamType(ParamType[_ValueT_co]):\n",
+      "trials": [
+        {
+          "task": "convert_many",
+          "agent": "nop",
+          "reward": 0.0,
+          "probes": 13,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 34.8,
+          "trial": "convert_many__8xzGfhF"
+        },
+        {
+          "task": "convert_many",
+          "agent": "oracle",
+          "reward": 1.0,
+          "probes": 13,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 25.91,
+          "trial": "convert_many__DhG4VkR"
+        }
+      ],
+      "faults": [
+        {
+          "task": "convert_many",
+          "fault": "eager",
+          "failed": [
+            "test_feature.py::test_bounded_input"
+          ],
+          "tests": 13,
+          "old": "islice(values, limit)",
+          "new": "islice(list(values), limit)"
+        },
+        {
+          "task": "convert_many",
+          "fault": "context-loss",
+          "failed": [
+            "test_feature.py::test_polymorphism"
+          ],
+          "tests": 13,
+          "old": "self.convert(value, param, ctx)",
+          "new": "self.convert(value, None, None)"
+        }
+      ]
+    },
+    {
+      "anchor": "src/click/testing.py:595 CliRunner.invoke",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "feature": "CliRunner.invoke_checked",
+      "patch_sha256": "ce4f50ce1384da411eb49f8205a6eb443ccf66018ce2a97bfca6da2ae1dd6cc2",
+      "policy": true,
+      "probes": 8,
+      "regressions": 2434,
+      "skips": 25,
+      "task": "invoke_checked",
+      "spec": "Add CliRunner.invoke_checked(cli, *args, expected_exit_code=0, contains=None, **kwargs). Forward arguments to invoke unchanged and return its Result when exit_code matches the expectation. Otherwise raise AssertionError containing both expected and actual exit codes, and captured output. Support expected nonzero exits. Do not change invoke.\n\nIf supplied, require this literal, case-sensitive substring in result.output in addition to the exit-code check. A missing substring raises AssertionError with the substring and actual output. Never forward contains to invoke.\n\nWork in /app. Preserve existing behavior. Do not modify tests or test configuration.\n",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -794,3 +794,11 @@\n                     shutil.rmtree(dt)\n                 except OSError:\n                     pass\n+\n+    def invoke_checked(self, cli, *args, expected_exit_code=0, contains=None, **kwargs):\n+        result = self.invoke(cli, *args, **kwargs)\n+        if result.exit_code != expected_exit_code:\n+            raise AssertionError(f'Expected exit code {expected_exit_code}, got {result.exit_code}: {result.output}')\n+        if contains is not None and contains not in result.output:\n+            raise AssertionError(f'Missing {contains} in {result.output}')\n+        return result\n",
+      "trials": [
+        {
+          "task": "invoke_checked",
+          "agent": "nop",
+          "reward": 0.0,
+          "probes": 8,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 25.53,
+          "trial": "invoke_checked__WBkcefv"
+        },
+        {
+          "task": "invoke_checked",
+          "agent": "oracle",
+          "reward": 1.0,
+          "probes": 8,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 25.76,
+          "trial": "invoke_checked__wfKkS9R"
+        }
+      ],
+      "faults": [
+        {
+          "task": "invoke_checked",
+          "fault": "ignore-output",
+          "failed": [
+            "test_feature.py::test_output_guard"
+          ],
+          "tests": 8,
+          "old": "contains not in result.output",
+          "new": "False"
+        },
+        {
+          "task": "invoke_checked",
+          "fault": "always-zero",
+          "failed": [
+            "test_feature.py::test_nonzero",
+            "test_feature.py::test_output_guard"
+          ],
+          "tests": 8,
+          "old": "result.exit_code != expected_exit_code",
+          "new": "result.exit_code != 0"
+        }
+      ]
+    },
+    {
+      "anchor": "src/click/formatting.py:213 HelpFormatter.write_text",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "feature": "HelpFormatter.write_bullets",
+      "patch_sha256": "4b6303290940bccbbfc3beec9f57212804ce7d81389d15a15e1ebd5585f7694b",
+      "policy": true,
+      "probes": 12,
+      "regressions": 2434,
+      "skips": 25,
+      "task": "write_bullets",
+      "spec": "Add HelpFormatter.write_bullets(items, bullet='- ', *, limit=None). Write each nonempty string as a separate wrapped bullet, respecting current_indent and width. Continuation lines align with text after the bullet. Empty iterable and empty strings produce no output. Allow custom bullet strings. Preserve the formatter's current indentation and other methods.\n\nCount only nonempty items toward limit. Stop consuming input at that count. None leaves the result unbounded. Zero yields no items. Accept nonnegative integers up to sys.maxsize. Reject negative limits with ValueError and non-integers (including bool) with TypeError.\n\nWork in /app. Preserve existing behavior. Do not modify tests or test configuration.\n",
+      "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -298,6 +298,22 @@\n         \"\"\"Returns the buffer contents.\"\"\"\n         return \"\".join(self.buffer)\n \n+    def write_bullets(self, items, bullet='- ', *, limit=None):\n+        if limit is not None:\n+            if isinstance(limit, bool) or not isinstance(limit, int):\n+                raise TypeError('limit must be an integer')\n+            if limit < 0:\n+                raise ValueError('limit must be nonnegative')\n+        if limit is not None:\n+            from itertools import islice\n+            items = islice(filter(None, items), limit)\n+        from textwrap import TextWrapper\n+        prefix = ' ' * self.current_indent\n+        wrapper = TextWrapper(width=max(self.width, len(prefix + bullet) + 1), initial_indent=prefix + bullet, subsequent_indent=prefix + ' ' * len(bullet))\n+        for item in items:\n+            if item:\n+                self.write(wrapper.fill(item) + '\\n')\n+\n \n def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:\n     \"\"\"Given a list of option strings this joins them in the most appropriate\n",
+      "trials": [
+        {
+          "task": "write_bullets",
+          "agent": "nop",
+          "reward": 0.0,
+          "probes": 12,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 25.53,
+          "trial": "write_bullets__F68gUwu"
+        },
+        {
+          "task": "write_bullets",
+          "agent": "oracle",
+          "reward": 1.0,
+          "probes": 12,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 26.03,
+          "trial": "write_bullets__yzfh6hp"
+        }
+      ],
+      "faults": [
+        {
+          "task": "write_bullets",
+          "fault": "count-empty",
+          "failed": [
+            "test_feature.py::test_visible_limit"
+          ],
+          "tests": 12,
+          "old": "islice(filter(None, items), limit)",
+          "new": "islice(items, limit)"
+        },
+        {
+          "task": "write_bullets",
+          "fault": "lost-indent",
+          "failed": [
+            "test_feature.py::test_wrap"
+          ],
+          "tests": 12,
+          "old": "subsequent_indent=prefix + ",
+          "new": "subsequent_indent="
+        }
+      ]
+    },
+    {
+      "anchor": "src/click/core.py:737 Context.find_root",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "feature": "Context.ancestor_at",
+      "patch_sha256": "0c40f08858664dc0ff00a62e33cca2f628b7d17a525ebdf4e800cca070b25f6c",
+      "policy": true,
+      "probes": 10,
+      "regressions": 2434,
+      "skips": 25,
+      "task": "ancestor_at",
+      "spec": "Add Context.ancestor_at(levels=1, *, default=None), returning the context exactly levels parent links above the current context. Zero returns self. A request beyond the root returns default. Reject negative levels with ValueError and noninteger levels (including bool) with TypeError. Do not mutate the context tree or change existing lookup methods.\n\nBeyond the root return default by identity, including falsey objects. An existing ancestor always wins.\n\nWork in /app. Preserve existing behavior. Do not modify tests or test configuration.\n",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -956,6 +956,18 @@\n         \"\"\"\n         return self._parameter_source.get(name)\n \n+    def ancestor_at(self, levels=1, *, default=None):\n+        if isinstance(levels, bool) or not isinstance(levels, int):\n+            raise TypeError('levels must be an integer')\n+        if levels < 0:\n+            raise ValueError('levels must be nonnegative')\n+        ctx = self\n+        for _ in range(levels):\n+            if ctx.parent is None:\n+                return default\n+            ctx = ctx.parent\n+        return ctx\n+\n \n class Command:\n     \"\"\"Commands are the basic building block of command line interfaces in\n",
+      "trials": [
+        {
+          "task": "ancestor_at",
+          "agent": "nop",
+          "reward": 0.0,
+          "probes": 10,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 25.72,
+          "trial": "ancestor_at__dxuqjz5"
+        },
+        {
+          "task": "ancestor_at",
+          "agent": "oracle",
+          "reward": 1.0,
+          "probes": 10,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 25.83,
+          "trial": "ancestor_at__Dkutkv4"
+        }
+      ],
+      "faults": [
+        {
+          "task": "ancestor_at",
+          "fault": "falsey-default",
+          "failed": [
+            "test_feature.py::test_fallback"
+          ],
+          "tests": 10,
+          "old": "return default",
+          "new": "return default or None"
+        },
+        {
+          "task": "ancestor_at",
+          "fault": "off-by-one",
+          "failed": [
+            "test_feature.py::test_fallback",
+            "test_feature.py::test_repository_examples[call_on_close]",
+            "test_feature.py::test_repository_examples[close]",
+            "test_feature.py::test_repository_examples[ensure_object]",
+            "test_feature.py::test_repository_examples[set_parameter_source]",
+            "test_feature.py::test_tree"
+          ],
+          "tests": 10,
+          "old": "range(levels)",
+          "new": "range(levels + 1)"
+        }
+      ]
+    },
+    {
+      "anchor": "src/click/core.py:1965 Group.list_commands",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "feature": "Group.commands_with_prefix",
+      "patch_sha256": "39fb435b1461826ee4252c2291f02ffc953b99ffa01b7fc2934e76988fe8c17c",
+      "policy": true,
+      "probes": 12,
+      "regressions": 2434,
+      "skips": 25,
+      "task": "commands_with_prefix",
+      "spec": "Add Group.commands_with_prefix(ctx, prefix, *, ignore_case=False, limit=None) to discover command names through the overridable list_commands method. Return matching original names in list_commands order as a list, without resolving or invoking commands. Empty prefix matches all names. Case-insensitive mode uses Unicode casefold. The default is case-sensitive. Preserve existing command listing and lookup.\n\nApply limit after prefix filtering in either case mode. None leaves the result unbounded. Zero yields no items. Accept nonnegative integers up to sys.maxsize. Reject negative limits with ValueError and non-integers (including bool) with TypeError.\n\nWork in /app. Preserve existing behavior. Do not modify tests or test configuration.\n",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2130,6 +2130,18 @@\n         results.extend(super().shell_complete(ctx, incomplete))\n         return results\n \n+    def commands_with_prefix(self, ctx, prefix, *, ignore_case=False, limit=None):\n+        if limit is not None:\n+            if isinstance(limit, bool) or not isinstance(limit, int):\n+                raise TypeError('limit must be an integer')\n+            if limit < 0:\n+                raise ValueError('limit must be nonnegative')\n+        names = self.list_commands(ctx)\n+        if ignore_case:\n+            prefix = prefix.casefold()\n+            return [name for name in names if name.casefold().startswith(prefix)][:limit]\n+        return [name for name in names if name.startswith(prefix)][:limit]\n+\n \n class _MultiCommand(Group, metaclass=_FakeSubclassCheck):\n     \"\"\"\n",
+      "trials": [
+        {
+          "task": "commands_with_prefix",
+          "agent": "nop",
+          "reward": 0.0,
+          "probes": 12,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 25.83,
+          "trial": "commands_with_prefix__xFD7CNB"
+        },
+        {
+          "task": "commands_with_prefix",
+          "agent": "oracle",
+          "reward": 1.0,
+          "probes": 12,
+          "passed": 2434,
+          "skipped": 25,
+          "seconds": 26.09,
+          "trial": "commands_with_prefix__yTZegdv"
+        }
+      ],
+      "faults": [
+        {
+          "task": "commands_with_prefix",
+          "fault": "lowercase",
+          "failed": [
+            "test_feature.py::test_casefold"
+          ],
+          "tests": 12,
+          "old": "name.casefold().startswith",
+          "new": "name.lower().startswith"
+        },
+        {
+          "task": "commands_with_prefix",
+          "fault": "early-limit",
+          "failed": [
+            "test_feature.py::test_limit_after_match"
+          ],
+          "tests": 12,
+          "old": "names = self.list_commands(ctx)",
+          "new": "names = self.list_commands(ctx)[:limit]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+Can a task catch the wrong solution?
+
+INNODATA AI HACKATHON     /     CODING TASK FACTORY
+
+Click 8.5.1  ·  Five independent features
+
+  seq = iter(["1", "2", "bad"])
+  click.INT.convert_many(seq, limit=2)
+   (1, 2)
+
+   What will next(seq) return?
+
+Two implementations can return the same pair. Only one leaves the third value available.
+
+
+
+Start with the untouched repository
+
+GITHUB ACTIONS     /     07:48 UTC     /     FACTORY OUTPUT
+
+python /factory/factory.py --repo /app --output /out/generated
+Baseline: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.30s
+
+Policy mask 31 enables all five optional rules.
+Each match needs an existing method and a new feature name.
+
+The build pins a real commit and runs Click’s default tests. Click excludes its optional stress cases.
+
+
+
+Generate and repeat the batch
+
+FACTORY.PY     /     METHOD MATCHES AND NEW TESTS
+
+src/click/types.py:179 ParamType.convert -> convert_many | 13 failing probes
+src/click/testing.py:595 CliRunner.invoke -> invoke_checked | 8 failing probes
+src/click/formatting.py:213 HelpFormatter.write_text -> write_bullets | 12 failing probes
+src/click/core.py:737 Context.find_root -> ancestor_at | 10 failing probes
+src/click/core.py:1965 Group.list_commands -> commands_with_prefix | 12 failing probes
+
+diff -ru run/generated run/repeated
+Two independent generations matched byte for byte.
+
+Each match yields a prompt, patch and tests. Every new case must fail before the factory accepts the task.
+
+
+
+Open one generated package
+
+GENERATED / CONVERT_MANY     /     SELECTED LINES
+
+instruction.md
+Add ParamType.convert_many(values, param=None, ctx=None, *, limit=None).
+Convert only the first limit values. Do not consume the next value.
+
+tests/test_feature.py
+def test_bounded_input():
+    seq = iter(["1", "2", "bad"])
+    assert click.INT.convert_many(seq, limit=2) == (1, 2)
+    assert next(seq) == "bad"
+
+The last assertion reads the iterator after conversion. A correct result includes that remaining value.
+
+
+
+Break the reference patch on purpose
+
+MUTATE.PY     /     CONVERT_MANY-EAGER.LOG
+
+python /factory/mutate.py /app /out/generated /out/evidence/mutations
+Reference   islice(values, limit)
+Fault       islice(list(values), limit)
+
+    assert next(seq) == "bad"
+           ^^^^^^^^^
+E   StopIteration
+1 failed, 12 passed in 0.06s
+
+Copying the iterator into a list exhausts it. The tests caught this fault and nine other targeted edits.
+
+
+
+Run both Harbor trials
+
+MATRIX.PY     /     HARBOR 0.25.0     /     DOCKER
+
+python matrix.py run/generated run/evidence run/jobs
+convert_many   /   nop   /   clean Click
+13 failed in 0.09s
+Reward   0.0
+
+convert_many   /   oracle   /   clean Click + reference patch
+13 passed in 0.05s
+Reward   1.0
+
+An existing regression forces a zero. Otherwise the reward is the share of feature tests that pass.
+
+
+
+Check every reward against its test log
+
+HARBOR RESULTS     /     RUN 47495830952     /     TIMES IN UTC
+
+Time       Task                   Agent     Cases    Regression passes   Reward
+07:49:14   convert_many           nop         13            2434             0.0
+07:49:39   convert_many           oracle      13            2434             1.0
+07:50:05   invoke_checked         nop          8            2434             0.0
+07:50:31   invoke_checked         oracle       8            2434             1.0
+07:50:56   write_bullets          nop         12            2434             0.0
+07:51:22   write_bullets          oracle      12            2434             1.0
+07:51:48   ancestor_at            nop         10            2434             0.0
+07:52:14   ancestor_at            oracle      10            2434             1.0
+07:52:40   commands_with_prefix   nop         12            2434             0.0
+07:53:06   commands_with_prefix   oracle      12            2434             1.0
+
+Across five tasks, all 55 new cases changed from failing to passing. Each trial kept 2,434 existing cases green.
+
+
+
+Reproduce the run or inspect a failure
+
+SOURCE     /     GITHUB.COM/NISHITH-SONDERBURG/FORGEBENCH
+
+tasks/                    Five Harbor packages and patch hashes
+evidence/matrix.json      Trial IDs, times and rewards
+evidence/mutations/       Faulty edits and failing pytest cases
+
+Fork the repository and run “Click task validation” in Actions.
+Or follow the Docker commands in README.md.
+
+This run validates the tasks. It does not measure a coding model’s accuracy. No model key is required.
+
