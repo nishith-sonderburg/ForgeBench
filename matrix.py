@@ -30,6 +30,8 @@ def run(tasks, evidence, jobs):
             for filename in ("regression.log","feature.log","reward.txt","feature.json","regression.json"):
                 shutil.copy(logs/filename,output/filename)
             result = json.loads((logs.parent/"result.json").read_text())
+            fields = ("id","task_name","task_checksum","started_at","finished_at","verifier_result","exception_info")
+            (output/"trial.json").write_text(json.dumps({k:result[k] for k in fields if k in result},indent=2))
             reward = result["verifier_result"]["rewards"]["reward"]
             assert not result.get("exception_info") and reward == float(rewards[0].read_text())
             reg = json.loads((logs/"regression.json").read_text())

@@ -32,6 +32,8 @@ jobs:
         run: |
           python -m unittest test_factory
           docker run --rm --network none -v "$PWD:/factory:ro" -v "$PWD/run:/out" fb-click python /factory/mutate.py /app /out/generated /out/evidence/mutations
+      - name: Check alternate contracts with mask zero
+        run: docker run --rm --network none -v "$PWD:/factory:ro" -v "$PWD/run:/out" fb-click python /factory/variants.py /app /out/generated /out/evidence/variants
       - name: Install Harbor
         run: |
           pip install -q uv

@@ -11,6 +11,7 @@ import tempfile
 
 from operators import BASE, URL, RULES
 from policy import compose
+from relations import instantiate
 from verify import suite
 
 HERE = Path(__file__).resolve().parent
@@ -61,6 +62,7 @@ def build(repo, out, logs, mask):
     for bit, method, pieces, (path, source, cls, anchor) in matches:
         rich = bool(mask & (1 << bit))
         contract, impl, tests = compose(method,*pieces) if rich else pieces
+        tests += instantiate(cls, method)
         relative = path.relative_to(repo).as_posix()
         lines = source.splitlines(keepends=True)
         i = cls.end_lineno
@@ -96,7 +98,7 @@ timeout_sec = 300.0
 timeout_sec = 600.0
 [environment]
 build_timeout_sec = 600.0
-allow_internet = false
+network_mode = "no-network"
 cpus = 2
 memory_mb = 2048
 storage_mb = 4096

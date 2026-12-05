@@ -1,4 +1,4 @@
-"""ForgeBench: deterministic AST-guided feature-task factory for Pallets Click."""
+"""A deterministic AST-guided feature-task factory for Pallets Click."""
 
 URL = "https://github.com/pallets/click.git"
 BASE = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
@@ -100,7 +100,7 @@ def test_empty():
     assert f.getvalue() == ""
 """),
 ("core", "Context", "find_root", "ancestor_at",
-"""Add Context.ancestor_at(levels=1), returning the context exactly levels parent links above the current context. Zero returns self; a request beyond the root returns None. Reject negative levels with ValueError and noninteger levels (including bool) with TypeError. Do not mutate the context tree or change existing lookup methods.""",
+"""Add Context.ancestor_at(levels=1), returning the context exactly levels parent links above the current context. Zero returns self. A request beyond the root returns None. Reject negative levels with ValueError and noninteger levels (including bool) with TypeError. Do not mutate the context tree or change existing lookup methods.""",
 """def ancestor_at(self, levels=1):
     if isinstance(levels, bool) or not isinstance(levels, int):
         raise TypeError("levels must be an integer")
@@ -135,7 +135,7 @@ def test_invalid_type(level):
         click.Context(click.Command("x")).ancestor_at(level)
 """),
 ("core", "Group", "list_commands", "commands_with_prefix",
-"""Add Group.commands_with_prefix(ctx, prefix, *, ignore_case=False) to discover command names through the overridable list_commands method. Return matching original names in list_commands order as a list, without resolving or invoking commands. Empty prefix matches all names. Case-insensitive mode uses Unicode casefold; default is case-sensitive. Preserve existing command listing and lookup.""",
+"""Add Group.commands_with_prefix(ctx, prefix, *, ignore_case=False) to discover command names through the overridable list_commands method. Return matching original names in list_commands order as a list, without resolving or invoking commands. Empty prefix matches all names. Case-insensitive mode uses Unicode casefold. The default is case-sensitive. Preserve existing command listing and lookup.""",
 """def commands_with_prefix(self, ctx, prefix, *, ignore_case=False):
     names = self.list_commands(ctx)
     if ignore_case:
