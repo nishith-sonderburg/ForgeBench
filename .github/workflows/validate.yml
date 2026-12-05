@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Build the clean Click checkout
@@ -28,6 +28,10 @@ jobs:
           if [ -d tasks ]; then diff -ru tasks run/generated; fi
           sudo chown -R "$(id -u):$(id -g)" run
           echo 'Two independent generations matched byte for byte.' | tee run/evidence/replay.txt
+      - name: Challenge the verifier with faulty patches
+        run: |
+          python -m unittest test_factory
+          docker run --rm --network none -v "$PWD:/factory:ro" -v "$PWD/run:/out" fb-click python /factory/mutate.py /app /out/generated /out/evidence/mutations
       - name: Install Harbor
         run: |
           pip install -q uv
@@ -35,7 +39,7 @@ jobs:
           harbor --version
       - name: Evaluate untouched and reference implementations
         run: python matrix.py run/generated run/evidence run/jobs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: benchmark
